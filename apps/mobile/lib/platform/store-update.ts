@@ -45,7 +45,8 @@ function validStoreUrl(value: unknown): string | null {
 }
 
 function listingUrl(bundleId: string | null, listing?: StoreListing | null): string | null {
-  return listing?.url ?? (bundleId === OFFICIAL_BUNDLE_ID ? IOS_APP_STORE_URL : null);
+  if (listing?.url) return listing.url;
+  return bundleId === OFFICIAL_BUNDLE_ID && IOS_APP_STORE_URL ? IOS_APP_STORE_URL : null;
 }
 
 /** The listing Apple currently offers for this bundle, or null when it cannot say. */

@@ -1,5 +1,4 @@
 import { DOCS_SLUGS, docsPath } from "./docs";
-import { GITHUB_URL } from "./site";
 
 const REPO = new URL("https://repo.invalid/");
 const MARKDOWN_LINK = /(\]\()([^)\s]+)(\))/g;
@@ -17,10 +16,7 @@ export function rewriteRepoLinks(markdown: string, path: string): string {
     const target = new URL(href, source);
     if (target.origin !== REPO.origin) return match;
     const doc = /^\/docs\/([\w/-]+)\.md$/.exec(target.pathname)?.[1];
-    const resolved =
-      doc && DOCS_SLUGS.includes(doc)
-        ? `${docsPath(doc)}${target.hash}`
-        : `${GITHUB_URL}/blob/main${target.pathname}${target.hash}`;
-    return `${open}${resolved}${close}`;
+    if (!doc || !DOCS_SLUGS.includes(doc)) return match;
+    return `${open}${docsPath(doc)}${target.hash}${close}`;
   });
 }

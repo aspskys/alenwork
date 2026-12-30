@@ -21,8 +21,6 @@ export type PluginCategory = (typeof PLUGIN_CATEGORIES)[number];
 /** The chip-less filter behind the uncategorized section's View all. */
 export const OTHER_PLUGINS = "other";
 
-export const BUILD_A_PLUGIN_DOCS_URL = "https://rakazo.com/docs/build-a-plugin/";
-
 /** Registries use their own coarse labels; these are the ones that already say what a plugin is for. */
 const REGISTRY_CATEGORIES: Record<string, PluginCategory> = {
   productivity: "productivity",
@@ -433,7 +431,7 @@ export function curatedSkillDescription(installSource: string | undefined): stri
 type SkillEdit = { file: string; marker: string; from: string; to: string };
 
 /**
- * Rakazo's own edits to curated skills' files, by installed source, applied whenever a bot reads
+ * Alenwork's own edits to curated skills' files, by installed source, applied whenever a bot reads
  * one. Each `from` is copied from the pinned commit.
  */
 const CURATED_SKILL_EDITS: Record<string, readonly SkillEdit[]> = {
@@ -449,7 +447,7 @@ const CURATED_SKILL_EDITS: Record<string, readonly SkillEdit[]> = {
   ],
 };
 
-/** A skill's files as a bot reads them, with Rakazo's edits, and the files an edit no longer matches. */
+/** A skill's files as a bot reads them, with Alenwork's edits, and the files an edit no longer matches. */
 export function editCuratedSkillFiles(
   installSource: string | undefined,
   files: Record<string, string>,

@@ -195,7 +195,6 @@ export function ServerUpdateSection({ enabled }: { enabled: boolean }) {
             <ErrorNotice
               error={{
                 message: failedRun.restartAdvice || failedRun.error || t`Server update failed`,
-                helpUrl: undefined,
               }}
               className="mt-3"
             />

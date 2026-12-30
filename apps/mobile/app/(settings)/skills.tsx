@@ -3,7 +3,6 @@ import { useLingui } from "@lingui/react/macro";
 import { useTimeout } from "@rakazo/chat-ui/hooks";
 import type { CapabilityInstall, SkillDirectoryEntry } from "@rakazo/contracts";
 import {
-  BUILD_A_PLUGIN_DOCS_URL,
   browseSkillPacks,
   filterSkillDirectoryResults,
   pluginSite,
@@ -35,7 +34,6 @@ import {
 } from "../../lib/integrations/plugin-marketplace";
 import { native, useThemedStyles } from "../../lib/native/native";
 import { useScreenHeader } from "../../lib/navigation/screen-header";
-import { openExternalUrl } from "../../lib/platform/open-url";
 import { rpcQuery } from "../../lib/query/query";
 import { useScreenQuery } from "../../lib/query/screen-query";
 
@@ -123,12 +121,6 @@ export default function SkillsScreen() {
           <Text style={styles.secondary}>
             {t`Public GitHub repository or subfolder with a plugin.json (Agent Plugins, Claude, or Cursor) or SKILL.md files.`}
           </Text>
-          <NativeActionButton
-            fill={false}
-            label={t`Plugin format`}
-            prominence="secondary"
-            onPress={() => void openExternalUrl(BUILD_A_PLUGIN_DOCS_URL)}
-          />
           <NativeActionButton
             disabled={!gitUrl.trim()}
             label={t`Preview`}
@@ -300,7 +292,7 @@ export default function SkillsScreen() {
         <View testID="skill-directory-results" style={styles.list}>
           <Text style={styles.section}>skills.sh</Text>
           <Text style={styles.secondary}>
-            {t`Not reviewed by Rakazo. Review the source before adding.`}
+            {t`Not reviewed by Alenwork. Review the source before adding.`}
           </Text>
           {directoryResults.map((entry) => {
             const existing = skillSets.find(

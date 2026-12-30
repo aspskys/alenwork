@@ -798,7 +798,7 @@ it.each(["Connect", "Edit OAuth client"])("%s opens OAuth setup", async (action)
   }
 });
 
-it("links OAuth failures in chat to the shared recovery guide without approving the server", async () => {
+it("reports OAuth failures in chat without approving the server or linking to a guide", async () => {
   calls.oauthBegin.mockRejectedValueOnce(
     Object.assign(new Error("Sign-in configuration mismatch"), {
       code: "MCP_OAUTH_REDIRECT_MISMATCH",
@@ -826,9 +826,7 @@ it("links OAuth failures in chat to the shared recovery guide without approving 
       ),
     );
     await act(async () => host.querySelector("button")?.click());
-    expect(host.querySelector('[role="alert"] a')?.getAttribute("href")).toBe(
-      "https://rakazo.com/docs/troubleshooting/#mcp-oauth-redirect-mismatch",
-    );
+    expect(host.querySelector('[role="alert"] a')).toBeNull();
     expect(calls.approve.mock.calls).toHaveLength(approvalsBefore);
     expect(host.querySelector("button")?.disabled).toBe(false);
   } finally {

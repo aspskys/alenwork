@@ -20,7 +20,6 @@ import { errorText, loadFailureKind } from "../api/user-error";
 import { offerPasskeyOnce } from "../auth/passkey";
 import { isPaywallShown } from "../billing/billing";
 
-import { offerSelfHostedSupportOnce } from "../billing/self-hosted-support";
 import { checkDeviceTimezone } from "../i18n/device-timezone";
 import { getActiveUiLocale } from "../i18n/i18n";
 import { appBadgeGeneration } from "../notifications/app-badge";
@@ -47,7 +46,6 @@ export function useInboxPrompts(visible: boolean, userId: string | undefined) {
         "inbox prompts",
         (async () => {
           if (await offerPasskeyOnce(userId, () => active && !isPaywallShown())) return;
-          if (await offerSelfHostedSupportOnce(() => active && !isPaywallShown())) return;
           await askForReviewIfDue(() => active && !isPaywallShown());
         })(),
       );

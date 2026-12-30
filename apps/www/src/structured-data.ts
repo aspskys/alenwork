@@ -1,5 +1,5 @@
 import { PRICE_OFFERS } from "./pricing";
-import { DISCORD_URL, GITHUB_URL, SITE_NAME, SITE_URL, X_URL } from "./site";
+import { SITE_NAME, SITE_URL } from "./site";
 
 export type FaqItem = {
   question: string;
@@ -149,8 +149,6 @@ function softwareApplicationNode(extra: object) {
     applicationCategory: "BusinessApplication",
     applicationSubCategory: "AI agent platform",
     isAccessibleForFree: true,
-    codeRepository: GITHUB_URL,
-    license: `${GITHUB_URL}/blob/main/LICENSE`,
     provider: ORGANIZATION,
     offers: priceOffers(),
     ...extra,
@@ -191,7 +189,7 @@ export function homeStructuredData(input: HomeStructuredDataInput) {
       "@id": ORGANIZATION_ID,
       name: SITE_NAME,
       url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/brand/rakazo-mark.png`,
+      logo: `${SITE_URL}/brand/alenwork-mark.png`,
       email: "hello@rakazo.com",
       contactPoint: {
         "@type": "ContactPoint",
@@ -208,7 +206,6 @@ export function homeStructuredData(input: HomeStructuredDataInput) {
         postalCode: "19713",
         addressCountry: "US",
       },
-      sameAs: [GITHUB_URL, X_URL, DISCORD_URL],
       parentOrganization: {
         "@type": "Organization",
         name: LEGAL_NAME,

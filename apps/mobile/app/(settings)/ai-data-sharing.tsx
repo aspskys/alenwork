@@ -1,7 +1,6 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import type { AiRecipient } from "@rakazo/contracts";
-import { AI_PRIVACY_URL } from "@rakazo/contracts";
 import { writeSaved } from "@rakazo/core/query";
 import { useIsFocused } from "expo-router";
 import { useEffect } from "react";
@@ -34,6 +33,8 @@ export default function AiDataSharing() {
   // Read on every visit: a consent prompt elsewhere, or another device, can change it meanwhile.
   const { data, error: loadError, refetch } = useScreenQuery(statusRead);
   const status = data ?? null;
+  // Only a privacy page this deployment serves; the app ships none of its own.
+  const privacy = status?.privacyUrl ?? null;
   const placeholder = aiDataSharingPlaceholder(status, Boolean(loadError));
   const styles = useThemedStyles(createStyles);
   const stacked = useStackedSettings();
@@ -123,12 +124,14 @@ export default function AiDataSharing() {
                 onPress={() => void openExternalUrl(url)}
               />
             ))}
-            <SettingsRow
-              title={t`Rakazo`}
-              accessibilityRole="link"
-              chevron="right"
-              onPress={() => void openExternalUrl(status.privacyUrl ?? AI_PRIVACY_URL)}
-            />
+            {privacy ? (
+              <SettingsRow
+                title={t`Alenwork`}
+                accessibilityRole="link"
+                chevron="right"
+                onPress={() => void openExternalUrl(privacy)}
+              />
+            ) : null}
           </SettingsGroup>
           <SettingsGroup>
             <SettingsRow

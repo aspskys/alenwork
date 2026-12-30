@@ -123,21 +123,28 @@ export async function reloadAppForRecovery(timeoutMs = UPDATE_CHECK_TIMEOUT_MS):
   return reloadBundle();
 }
 
-async function androidUpdateUrl(): Promise<string> {
+/** Where a newer Android build comes from, or null when this deployment names none. */
+async function androidUpdateUrl(): Promise<string | null> {
   const source = await androidInstallSource();
-  if (source === "play") return ANDROID_APP_STORE_URL;
-  if (source === "apk") return ANDROID_APK_URL;
+  if (source === "play") return ANDROID_APP_STORE_URL || null;
+  if (source === "apk") return ANDROID_APK_URL || null;
 
   return new Promise((resolve) => {
-    Alert.alert(
-      t`Update required`,
-      t`Choose where you installed Rakazo.`,
-      [
-        { text: t`Google Play`, onPress: () => resolve(ANDROID_APP_STORE_URL) },
-        { text: t`GitHub APK`, onPress: () => resolve(ANDROID_APK_URL) },
-      ],
-      { cancelable: false },
-    );
+    const options: Array<{ text: string; onPress: () => void }> = [];
+    if (ANDROID_APP_STORE_URL)
+      options.push({
+        text: t`Google Play`,
+        onPress: () => resolve(ANDROID_APP_STORE_URL),
+      });
+    if (ANDROID_APK_URL)
+      options.push({ text: t`GitHub APK`, onPress: () => resolve(ANDROID_APK_URL) });
+    if (options.length === 0) {
+      resolve(null);
+      return;
+    }
+    Alert.alert(t`Update required`, t`Choose where you installed Alenwork.`, options, {
+      cancelable: false,
+    });
   });
 }
 
@@ -149,8 +156,9 @@ export async function applyRequiredUpdate(timeoutMs = UPDATE_CHECK_TIMEOUT_MS): 
     Platform.OS === "android"
       ? await androidUpdateUrl()
       : Platform.OS === "ios"
-        ? IOS_APP_STORE_URL
-        : ANDROID_APK_URL;
+        ? IOS_APP_STORE_URL || null
+        : ANDROID_APK_URL || null;
+  if (!url) return;
   await bestEffort("open required update", Linking.openURL(url));
 }
 

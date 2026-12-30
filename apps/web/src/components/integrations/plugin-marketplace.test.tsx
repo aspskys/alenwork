@@ -258,7 +258,7 @@ describe("plugin detail", () => {
     expect(api.approve).toHaveBeenCalledWith({ botId: "bot-1", serverId: server.id });
   });
 
-  it("offers the shared troubleshooting guide for a documented sign-in error", async () => {
+  it("reports a documented sign-in error without linking to a guide of another deployment", async () => {
     api.connect.mockRejectedValue(
       Object.assign(new Error("Sign-in configuration mismatch"), {
         code: "MCP_OAUTH_REDIRECT_MISMATCH",
@@ -266,12 +266,7 @@ describe("plugin detail", () => {
     );
     await render({ install, servers: [server] });
     await click("Sign in");
-    const alert = container.querySelector('[role="alert"]');
-    expect(alert?.querySelector("a")?.getAttribute("href")).toBe(
-      "https://rakazo.com/docs/troubleshooting/#mcp-oauth-redirect-mismatch",
-    );
-    api.connect.mockRejectedValue(new Error("Could not sign in"));
-    await click("Sign in");
+    expect(container.querySelector('[role="alert"]')).not.toBeNull();
     expect(container.querySelector('[role="alert"] a')).toBeNull();
   });
 

@@ -45,6 +45,13 @@ vi.mock("expo-store-review", () => ({
 }));
 vi.mock("./open-url", () => ({ openExternalUrl: native.openUrl }));
 vi.mock("./store-update", () => ({ OFFICIAL_BUNDLE_ID: "com.rakazo.app" }));
+// This build names no store of its own, so the case supplies stand-ins and checks that a review
+// opens wherever they point.
+vi.mock("@rakazo/contracts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@rakazo/contracts")>()),
+  IOS_APP_STORE_URL: "https://apps.example.test/alenwork-ios",
+  ANDROID_APP_STORE_URL: "https://apps.example.test/alenwork-android",
+}));
 
 const DAY = 24 * 60 * 60_000;
 const start = new Date(2026, 10, 2, 12).getTime();
@@ -190,16 +197,13 @@ describe("store review prompt", () => {
   });
 
   it("opens each store's write-a-review page, and none for a fork", async () => {
+    const { ANDROID_APP_STORE_URL, IOS_APP_STORE_URL } = await import("@rakazo/contracts");
     const review = await load();
     review.openWriteReview();
-    expect(native.openUrl).toHaveBeenLastCalledWith(
-      "https://apps.apple.com/app/rakazo/id6801531099?action=write-review",
-    );
+    expect(native.openUrl).toHaveBeenLastCalledWith(`${IOS_APP_STORE_URL}?action=write-review`);
     native.os = "android";
     review.openWriteReview();
-    expect(native.openUrl).toHaveBeenLastCalledWith(
-      "https://play.google.com/store/apps/details?id=com.rakazo.app",
-    );
+    expect(native.openUrl).toHaveBeenLastCalledWith(ANDROID_APP_STORE_URL);
     native.appId = "com.example.fork";
     expect(review.writeReviewUrl()).toBeNull();
   });

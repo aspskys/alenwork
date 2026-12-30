@@ -3,28 +3,26 @@ import { getCollection } from "astro:content";
 import ChangelogRelease from "../components/ChangelogRelease.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
-import { githubStarsLabel } from "../github";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { CHANGELOG_PATH, GITHUB_RELEASES_URL } from "../site";
+import { CHANGELOG_PATH } from "../site";
 
 const [entry] = await getCollection("changelog");
 const releases = entry?.data.releases ?? [];
 const INITIAL_RELEASES = 10;
 const recentReleases = releases.slice(0, INITIAL_RELEASES);
 const olderReleases = releases.slice(INITIAL_RELEASES);
-const starsLabel = await githubStarsLabel();
 const COPY_ICONS =
   '<svg class="docs-icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="docs-icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>';
 ---
 
 <BaseLayout
-  title="Changelog | Rakazo"
-  description="Notable product changes in Rakazo across web, desktop, mobile, and self-hosting."
+  title="Changelog | Alenwork"
+  description="Notable product changes in Alenwork across web, desktop, mobile, and self-hosting."
   markdownAlternate="/changelog.md"
 >
   <div class="docs-topbar changelog-topbar">
     <div class="docs-shell">
-      <Header starsLabel={starsLabel} section={{ label: "Changelog", href: CHANGELOG_PATH }} />
+      <Header section={{ label: "Changelog", href: CHANGELOG_PATH }} />
     </div>
   </div>
 
@@ -84,9 +82,6 @@ const COPY_ICONS =
       </ul>
       <div class="docs-toc__links">
         <a href="/changelog.md">View as Markdown</a>
-        <a href={GITHUB_RELEASES_URL} target="_blank" rel="noopener">
-          GitHub Releases
-        </a>
       </div>
     </aside>
   </div>

@@ -43,14 +43,10 @@ import {
   openCheckout,
   probeFailureMessage,
   readProbeJson,
+  resolveStartupTarget,
   serverHeadersFor,
 } from "./setup/setup-config.js";
-import {
-  readSavedSetup,
-  readUiLocale,
-  savedStartupTarget,
-  writeUiLocale,
-} from "./setup/setup-store.js";
+import { readSavedSetup, readUiLocale, writeUiLocale } from "./setup/setup-store.js";
 import {
   destroySetupWindow,
   isSetupSaveInProgress,
@@ -243,7 +239,7 @@ async function offerDockerMove(userStackDir: string): Promise<StackChoice> {
     return "docker";
   const options: Electron.MessageBoxOptions = {
     type: "question",
-    message: t("Run Rakazo without Docker?"),
+    message: t("Run Alenwork without Docker?"),
     detail: t("Your bots and data move over. Docker is stopped, not removed."),
     buttons: [t("Move"), t("Keep Docker")],
     defaultId: 0,
@@ -640,16 +636,16 @@ app.whenReady().then(async () => {
         type: "info",
         title: t("Mac app control"),
         message: readyForRestart
-          ? t("Restart Rakazo to finish setup")
+          ? t("Restart Alenwork to finish setup")
           : t("Set up Mac app control"),
         detail: readyForRestart
           ? undefined
           : t(
-              "Commands already work. To use apps, allow Accessibility and Screen Recording for Rakazo in System Settings, then restart Rakazo.",
+              "Commands already work. To use apps, allow Accessibility and Screen Recording for Alenwork in System Settings, then restart Alenwork.",
             ),
         buttons: readyForRestart
-          ? [t("Restart Rakazo"), t("Not Now")]
-          : [t("Open System Settings"), t("Restart Rakazo"), t("Not Now")],
+          ? [t("Restart Alenwork"), t("Not Now")]
+          : [t("Open System Settings"), t("Restart Alenwork"), t("Not Now")],
         defaultId: 0,
         cancelId: readyForRestart ? 1 : 2,
         noLink: true,
@@ -829,7 +825,7 @@ app.whenReady().then(async () => {
     useStack,
   );
   if (desktop.currentSetup?.mode === "new") await settleLocalStack();
-  const target = await savedStartupTarget(userDataDir, {
+  const target = resolveStartupTarget({
     envUrl: process.env.RAKAZO_WEB_URL,
     saved: desktop.currentSetup,
     forceSetup: process.env.RAKAZO_FORCE_SETUP === "1",

@@ -168,8 +168,6 @@ export const BILLING_CANCELLATION_REASONS = [
 ] as const;
 export type BillingCancellationReason = (typeof BILLING_CANCELLATION_REASONS)[number];
 
-export const SELF_HOST_URL = "https://rakazo.com/docs/self-host";
-
 export const BillingStatusSchema = z.object({
   funding: z.enum(["byok", "credits"]).nullable().optional(),
   balanceUsd: z.number().optional(),

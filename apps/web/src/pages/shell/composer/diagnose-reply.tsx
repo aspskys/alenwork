@@ -1,8 +1,6 @@
 import { Trans } from "@lingui/react/macro";
-import { FEEDBACK_ISSUE_URL } from "@rakazo/contracts";
 import {
   Button,
-  buttonVariants,
   Dialog,
   DialogContent,
   DialogFooter,
@@ -57,14 +55,6 @@ export function DiagnoseReply({
           <>
             <pre className="wrap-anywhere whitespace-pre-wrap text-body-sm">{data}</pre>
             <DialogFooter>
-              <a
-                className={buttonVariants({ variant: "secondary" })}
-                href={FEEDBACK_ISSUE_URL}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Trans>Open a GitHub issue</Trans>
-              </a>
               <Button onClick={() => copy(data)}>
                 {copied ? (
                   <Trans>Copied</Trans>

@@ -5,9 +5,7 @@ import DocsNav from "../../components/DocsNav.astro";
 import Footer from "../../components/Footer.astro";
 import Header from "../../components/Header.astro";
 import { DOCS_PAGES, DOCS_PATH, DOCS_SLUGS, docsPath } from "../../docs";
-import { githubStarsLabel } from "../../github";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { GITHUB_URL } from "../../site";
 
 interface Props {
   entry: CollectionEntry<"docs">;
@@ -29,7 +27,6 @@ const toc = headings.filter((heading) => heading.depth === 2);
 const index = DOCS_SLUGS.indexOf(entry.id);
 const previous = pages.get(DOCS_SLUGS[index - 1]);
 const next = pages.get(DOCS_SLUGS[index + 1]);
-const starsLabel = await githubStarsLabel();
 const currentPath = docsPath(entry.id);
 const COPY_ICONS =
   '<svg class="docs-icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="docs-icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>';
@@ -37,8 +34,8 @@ const markdownPath = currentPath === DOCS_PATH ? "/docs.md" : `${currentPath.sli
 ---
 
 <BaseLayout
-  title={`${title} | Rakazo docs`}
-  description={entry.data.description ?? `${title} in the Rakazo documentation.`}
+  title={`${title} | Alenwork docs`}
+  description={entry.data.description ?? `${title} in the Alenwork documentation.`}
   markdownAlternate={markdownPath}
 >
   {
@@ -56,7 +53,7 @@ const markdownPath = currentPath === DOCS_PATH ? "/docs.md" : `${currentPath.sli
   }
   <div class="docs-topbar">
     <div class="docs-shell">
-      <Header starsLabel={starsLabel} section={{ label: "Docs", href: DOCS_PATH }}>
+      <Header section={{ label: "Docs", href: DOCS_PATH }}>
         <button class="docs-search-trigger" type="button" aria-label="Search" aria-keyshortcuts="Meta+K Control+K">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
@@ -125,9 +122,6 @@ const markdownPath = currentPath === DOCS_PATH ? "/docs.md" : `${currentPath.sli
       }
       <div class="docs-toc__links">
         <a href={markdownPath}>View as Markdown</a>
-        <a href={`${GITHUB_URL}/edit/main/docs/${entry.id}.md`} target="_blank" rel="noopener">
-          Edit on GitHub
-        </a>
       </div>
     </aside>
   </div>

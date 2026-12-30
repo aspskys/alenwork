@@ -125,7 +125,9 @@ export async function askForReviewIfDue(isActive: () => boolean): Promise<void> 
 /** The store page to write a review on, for official store builds. */
 export function writeReviewUrl(): string | null {
   if (!officialStoreBuild()) return null;
-  return Platform.OS === "ios" ? `${IOS_APP_STORE_URL}?action=write-review` : ANDROID_APP_STORE_URL;
+  const url = Platform.OS === "ios" ? IOS_APP_STORE_URL : ANDROID_APP_STORE_URL;
+  if (!url) return null;
+  return Platform.OS === "ios" ? `${url}?action=write-review` : url;
 }
 
 export function openWriteReview(): void {

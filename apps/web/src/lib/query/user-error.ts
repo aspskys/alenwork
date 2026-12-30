@@ -1,4 +1,3 @@
-import { errorHelpUrl } from "@rakazo/core";
 import { errorText } from "@rakazo/i18n/user-error";
 
 export { errorCode } from "@rakazo/core";
@@ -9,9 +8,9 @@ export {
   voiceAccountErrorText,
 } from "@rakazo/i18n/user-error";
 
-/** Keep the documented error code's help link when turning a failure into UI copy. */
+/** Turns a failure into the copy one surface shows. */
 export function errorDetails(error: unknown, fallback?: string) {
-  return { message: errorText(error, fallback), helpUrl: errorHelpUrl(error) };
+  return { message: errorText(error, fallback) };
 }
 
 export type ErrorDetails = ReturnType<typeof errorDetails>;

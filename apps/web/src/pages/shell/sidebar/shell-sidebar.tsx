@@ -635,7 +635,7 @@ function ShellSidebarFooter({
             : undefined
         }
         onFeedback={
-          billingEnabled !== undefined
+          billingEnabled === true
             ? () => {
                 setMenuOpen(false);
                 setFeedbackOpen(true);
@@ -723,13 +723,7 @@ function ShellSidebarFooter({
           <InviteDialog referral={referral} onClose={() => setInviteOpen(false)} />
         </Suspense>
       ) : null}
-      {billingEnabled !== undefined ? (
-        <FeedbackDialog
-          billingEnabled={billingEnabled}
-          open={feedbackOpen}
-          onOpenChange={setFeedbackOpen}
-        />
-      ) : null}
+      {feedbackOpen ? <FeedbackDialog open={feedbackOpen} onOpenChange={setFeedbackOpen} /> : null}
     </>
   );
 }

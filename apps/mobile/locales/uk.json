@@ -1,11 +1,11 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Rakazo використовує камеру, щоб ви могли додавати фото до повідомлень ботові.",
-    "NSPhotoLibraryUsageDescription": "Rakazo використовує бібліотеку фото, щоб ви могли додавати фото до повідомлень ботові.",
-    "NSPhotoLibraryAddUsageDescription": "Rakazo зберігає фото й відео, які ви завантажуєте з артефактів, у вашу бібліотеку фото.",
-    "NSLocalNetworkUsageDescription": "Rakazo з'єднується з вашим власним сервером Rakazo у локальній мережі.",
-    "NSMicrophoneUsageDescription": "Rakazo використовує мікрофон, коли ви говорите з ботом голосом.",
-    "NSSpeechRecognitionUsageDescription": "Rakazo перетворює вашу мову на текст, коли ви говорите з ботом голосом.",
-    "NSFaceIDUsageDescription": "Дозвольте Rakazo використовувати Face ID"
+    "NSCameraUsageDescription": "Alenwork використовує камеру, щоб ви могли додавати фото до повідомлень ботові.",
+    "NSPhotoLibraryUsageDescription": "Alenwork використовує бібліотеку фото, щоб ви могли додавати фото до повідомлень ботові.",
+    "NSPhotoLibraryAddUsageDescription": "Alenwork зберігає фото й відео, які ви завантажуєте з артефактів, у вашу бібліотеку фото.",
+    "NSLocalNetworkUsageDescription": "Alenwork з'єднується з вашим власним сервером Alenwork у локальній мережі.",
+    "NSMicrophoneUsageDescription": "Alenwork використовує мікрофон, коли ви говорите з ботом голосом.",
+    "NSSpeechRecognitionUsageDescription": "Alenwork перетворює вашу мову на текст, коли ви говорите з ботом голосом.",
+    "NSFaceIDUsageDescription": "Дозвольте Alenwork використовувати Face ID"
   }
 }

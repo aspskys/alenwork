@@ -3,12 +3,10 @@ import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import type { BillingStatus, ByokInterval, ModelCreditAmount } from "@rakazo/contracts";
 import {
-  AI_PRIVACY_URL,
   DEFAULT_MONTHLY_CREDIT_AMOUNT,
   ModelCreditAmountSchema,
   offeredCreditAmounts,
   paymentOverdue,
-  SELF_HOST_URL,
 } from "@rakazo/contracts";
 import { canDeleteOrganization } from "@rakazo/core";
 import { writeSaved } from "@rakazo/core/query";
@@ -60,7 +58,6 @@ import { FORM_COLUMN_WIDTH } from "../lib/layout/adaptive-layout";
 import { useContentBottomInset } from "../lib/layout/content-bottom-inset";
 import { useSideInsets } from "../lib/layout/side-insets";
 import { useMobileTokens } from "../lib/native/native";
-import { openExternalUrl } from "../lib/platform/open-url";
 import { formRead, queryClient, rpcQuery, useSave } from "../lib/query/query";
 import { useScreenQuery } from "../lib/query/screen-query";
 import {
@@ -74,7 +71,6 @@ type SymbolName = ComponentProps<typeof NativeSymbol>["android"];
 
 /** The free offer set up on the store products. */
 const STORE_TRIAL_DAYS = 7;
-const TERMS_URL = "https://rakazo.com/terms/";
 
 // Bots carry the app's only colour, so the paywall's colour is a small crew of them.
 const CREW = [
@@ -374,13 +370,13 @@ export default function Paywall() {
           ) : null}
           {canTryCredits ? (
             <Text style={[styles.lead, { color: tokens.mutedForeground }]}>
-              {t`You can try Rakazo with your credits. When they run out, connect your own AI or buy more credits.`}
+              {t`You can try Alenwork with your credits. When they run out, connect your own AI or buy more credits.`}
             </Text>
           ) : null}
         </View>
         <View style={styles.footer}>
           <NativeActionButton
-            label={started === "byok" ? t`Connect your AI` : t`Start using Rakazo`}
+            label={started === "byok" ? t`Connect your AI` : t`Start using Alenwork`}
             onPress={() => {
               router.back();
               if (started === "byok") router.push("/models");
@@ -388,7 +384,7 @@ export default function Paywall() {
           />
           {canTryCredits ? (
             <NativeActionButton
-              label={t`Try with Rakazo credits`}
+              label={t`Try with Alenwork credits`}
               prominence="plain"
               onPress={() => router.back()}
             />
@@ -525,15 +521,12 @@ export default function Paywall() {
             {t`Put your bots to work`}
           </Text>
           {status.freePeriodEnded ? (
-            <>
-              <Text style={[styles.lead, { color: tokens.mutedForeground }]}>
-                {t`Thanks for being an early user. Running Rakazo in the cloud has real costs, so it's now paid. It's still free if you self-host.`}
-              </Text>
-              <LegalLink label={t`Self-hosting guide`} url={SELF_HOST_URL} />
-            </>
+            <Text style={[styles.lead, { color: tokens.mutedForeground }]}>
+              {t`Thanks for being an early user. Running Alenwork in the cloud has real costs, so it's now paid. It's still free if you self-host.`}
+            </Text>
           ) : !dismissible && monthlyPrice ? (
             <Text style={[styles.lead, { color: tokens.mutedForeground }]}>
-              {t`A subscription is required to use Rakazo.`}
+              {t`A subscription is required to use Alenwork.`}
             </Text>
           ) : null}
         </View>
@@ -672,8 +665,6 @@ export default function Paywall() {
           </View>
         ) : null}
         <View style={styles.legal}>
-          <LegalLink label={t`Terms`} url={TERMS_URL} />
-          <LegalLink label={t`Privacy`} url={AI_PRIVACY_URL} />
           {storeOffer && Platform.OS === "ios" ? (
             <Pressable
               accessibilityRole="button"
@@ -833,15 +824,6 @@ function TimelineStep({
         <Text style={[styles.planDetail, { color: tokens.mutedForeground }]}>{detail}</Text>
       </View>
     </View>
-  );
-}
-
-function LegalLink({ label, url }: { label: string; url: string }) {
-  const tokens = useMobileTokens();
-  return (
-    <Pressable accessibilityRole="link" hitSlop={8} onPress={() => void openExternalUrl(url)}>
-      <Text style={[styles.legalLabel, { color: tokens.mutedForeground }]}>{label}</Text>
-    </Pressable>
   );
 }
 

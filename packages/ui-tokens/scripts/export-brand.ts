@@ -52,23 +52,38 @@ async function ico(input: Buffer, name: string, sizes: number[]) {
   await writeFile(path(name), Buffer.concat([header, ...frames]));
 }
 
-for (const app of ["web", "www"]) {
+async function browserIcons(app: string, tile: Buffer, fullBleed: Buffer) {
   const publicDir = `apps/${app}/public`;
-  await png(rounded, `${publicDir}/favicon-16x16.png`, 16);
-  await png(rounded, `${publicDir}/favicon-32x32.png`, 32);
-  await png(rounded, `${publicDir}/favicon.png`, 128);
-  await png(square, `${publicDir}/apple-touch-icon.png`, 180);
-  await png(square, `${publicDir}/icon-192.png`, 192);
-  await png(square, `${publicDir}/icon-512.png`, 512);
-  await ico(rounded, `${publicDir}/favicon.ico`, [16, 32, 48]);
+  await png(tile, `${publicDir}/favicon-16x16.png`, 16);
+  await png(tile, `${publicDir}/favicon-32x32.png`, 32);
+  await png(tile, `${publicDir}/favicon.png`, 128);
+  await png(fullBleed, `${publicDir}/apple-touch-icon.png`, 180);
+  await png(fullBleed, `${publicDir}/icon-192.png`, 192);
+  await png(fullBleed, `${publicDir}/icon-512.png`, 512);
+  await ico(tile, `${publicDir}/favicon.ico`, [16, 32, 48]);
 }
+
+const webIcon = await sharp(path("apps/web/public/alenwork-icon.svg")).png().toBuffer();
+const webSquare = await sharp(webIcon).flatten({ background: "#F5296A" }).png().toBuffer();
+await browserIcons("web", webIcon, webSquare);
+const wordmark = await sharp(path("apps/web/public/alenwork-logo-dark.svg"))
+  .resize(840)
+  .png()
+  .toBuffer();
+await sharp({
+  create: { width: 1200, height: 630, channels: 3, background: darkTokens.background },
+})
+  .composite([{ input: wordmark }])
+  .png()
+  .toFile(path("apps/web/public/og-image.png"));
+await browserIcons("www", rounded, square);
 await mkdir(path("apps/www/public/brand"), { recursive: true });
-await png(rounded, "apps/www/public/brand/rakazo-mark.png", 256);
+await png(rounded, "apps/www/public/brand/alenwork-mark.png", 256);
 // The site header shows the mark at 36px; 72px covers 2x screens.
 await sharp(rounded)
   .resize(72, 72)
   .webp({ quality: 90 })
-  .toFile(path("apps/www/public/brand/rakazo-mark-72.webp"));
+  .toFile(path("apps/www/public/brand/alenwork-mark-72.webp"));
 await png(rounded, "apps/mobile/assets/favicon.png", 128);
 await png(square, "apps/desktop/assets/icon.png", 1024);
 await ico(rounded, "apps/desktop/assets/icon.ico", [16, 32, 48, 64, 128, 256]);

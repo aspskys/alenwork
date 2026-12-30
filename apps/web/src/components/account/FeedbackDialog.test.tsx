@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 
-import { FEEDBACK_ISSUE_URL, SUPPORT_EMAIL } from "@rakazo/contracts";
 import { flush } from "@rakazo/core/test-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ComponentProps, ReactNode } from "react";
@@ -63,13 +62,13 @@ import { FeedbackDialog } from "./FeedbackDialog";
 let container: HTMLDivElement;
 let root: Root;
 
-async function render(billingEnabled: boolean, onOpenChange = vi.fn()) {
+async function render(onOpenChange = vi.fn()) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   await act(async () =>
     root.render(
       <QueryClientProvider client={client}>
         <QueryUserProvider value="user-a">
-          <FeedbackDialog billingEnabled={billingEnabled} open onOpenChange={onOpenChange} />
+          <FeedbackDialog open onOpenChange={onOpenChange} />
         </QueryUserProvider>
       </QueryClientProvider>,
     ),
@@ -95,7 +94,7 @@ afterEach(async () => {
 
 it("submits feedback to the API when billing is enabled (cloud)", async () => {
   feedback.submit.mockResolvedValue({ id: "report-1" });
-  const { onOpenChange } = await render(true);
+  const { onOpenChange } = await render();
 
   const bugButton = container.querySelector<HTMLButtonElement>('button[data-value="bug"]')!;
   await act(async () => bugButton.click());
@@ -138,7 +137,7 @@ it("submits feedback to the API when billing is enabled (cloud)", async () => {
 });
 
 it("clears the draft when Cancel is clicked", async () => {
-  const { onOpenChange } = await render(true);
+  const { onOpenChange } = await render();
   const textarea = container.querySelector("textarea")!;
   await act(async () => {
     Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set?.call(
@@ -151,15 +150,4 @@ it("clears the draft when Cancel is clicked", async () => {
   await act(async () => cancel.click());
   expect(onOpenChange).toHaveBeenCalledWith(false);
   expect(textarea.value).toBe("");
-});
-
-it("offers GitHub issue and email links for self-hosted deployments", async () => {
-  await render(false);
-  expect(container.querySelector("textarea")).toBeNull();
-
-  const links = [...container.querySelectorAll("a")];
-  expect(links.map((a) => a.getAttribute("href"))).toEqual([
-    FEEDBACK_ISSUE_URL,
-    `mailto:${SUPPORT_EMAIL}`,
-  ]);
 });

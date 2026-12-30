@@ -1,10 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import type { CardAnswer, LoginFieldInput, MessageReaction } from "@rakazo/contracts";
-import {
-  FEEDBACK_ISSUE_URL,
-  MAX_REPLY_QUOTES,
-  THREAD_MESSAGE_TEXT_MAX_LENGTH,
-} from "@rakazo/contracts";
+import { MAX_REPLY_QUOTES, THREAD_MESSAGE_TEXT_MAX_LENGTH } from "@rakazo/contracts";
 import type { SlashActionId } from "@rakazo/core";
 import {
   applyThreadSendReceipt,
@@ -36,7 +32,6 @@ import { cancelFocusPrompt } from "../../notifications/focus-prompt";
 import { resumeLiveNotifications } from "../../notifications/live-notifications";
 import { startWorkActivity } from "../../notifications/work-activity";
 import { takePageReply } from "../../pages/pages";
-import { openExternalUrl } from "../../platform/open-url";
 import type { ThreadListScroll } from "../scroll/thread-list-scroll";
 import { answerThreadMessage } from "../thread-answer";
 import type { ThreadHistory } from "../thread-history";
@@ -220,13 +215,7 @@ export function useThreadSend({
             try {
               const clipboard = await import("expo-clipboard");
               if (await clipboard.setStringAsync(report)) {
-                Alert.alert(t`Copied`, undefined, [
-                  { text: t`Close`, style: "cancel" },
-                  {
-                    text: t`Open a GitHub issue`,
-                    onPress: () => void openExternalUrl(FEEDBACK_ISSUE_URL),
-                  },
-                ]);
+                Alert.alert(t`Copied`, undefined, [{ text: t`Close`, style: "cancel" }]);
                 return;
               }
             } catch {

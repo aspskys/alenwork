@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1780" height="360" viewBox="0 0 890 180">
+<title>AlenWork</title>
+<path fill="#FF6796" transform="translate(10 36.15151515151515) scale(1.371212121212121)" d="M1 10Q-3 0 7 0H21Q27 0 29 5L38 25 48 6Q51 0 58 0H70Q77 0 80 6L88 20 76 45 64 24Q59 16 54 25L27 76Q25 74 24 71ZM38 80L57 44Q59 40 62 44L70 57Q76 67 82 54L104 5Q106 0 112 0H125Q135 0 131 10L103 73Q100 80 93 80H80Q74 80 70 75L65 68 61 75Q58 80 52 80Z"/>
+<g transform="translate(220 39)"><g transform="translate(0 0)" fill="#FAFBFF"><path d="M60 88H16Q10 88 13 82L46 18Q52 4 59 18L93 89" stroke="#FAFBFF" stroke-width="23" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(111 0)" fill="#FAFBFF"><path d="M11.5 10V89" stroke="#FAFBFF" stroke-width="23" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(142 0)" fill="#FAFBFF"><path d="M62 86C55 91 48 92 39 92C22 92 10.5 81 10.5 64C10.5 47 21 34 39 34C56 34 66 46 66 58Q66 63 60 63H16" stroke="#FAFBFF" stroke-width="20" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(227 0)" fill="#FAFBFF"><path d="M11.5 90V61C11.5 45 22 36 37.5 36S63.5 45 63.5 61V90" stroke="#FAFBFF" stroke-width="23" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(308 0)" fill="#FF6796"><path d="M1 16Q-4 0 11 0Q20 0 23 10L44 70 54 41Q60 26 70 26Q80 26 86 41L98 70 117 10Q120 0 130 0Q144 0 139 16L113 90Q109 101 99 101Q89 101 84 90L70 55 56 90Q51 101 41 101Q31 101 27 90Z" fill-rule="evenodd"/><path fill="#FFAAC9" d="M16 59C23 77 39 77 45 62L54 40Q59 26 70 26Q81 26 86 40L97 68C90 50 75 51 68 67L56 90Q51 101 41 101Q31 101 27 90Z"/></g>
+<g transform="translate(441 0)" fill="#FAFBFF"><path d="M39 35C56 35 67 46 67 63S56 91 39 91S11 80 11 63S22 35 39 35Z" stroke="#FAFBFF" stroke-width="22" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(528 0)" fill="#FAFBFF"><path d="M11.5 90V62Q11.5 36 35 36H41" stroke="#FAFBFF" stroke-width="23" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(586 0)" fill="#FAFBFF"><path d="M11.5 9V89M56 35L16 64M32 54L58 89" stroke="#FAFBFF" stroke-width="23" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g></g>
+</svg>

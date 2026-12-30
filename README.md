@@ -1,15 +1,10 @@
-# Rakazo
+# Alenwork
 
 [English](./README.md) | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md)
 
-[![GitHub stars](https://img.shields.io/github/stars/elie222/rakazo?labelColor=black&style=for-the-badge&color=2563EB)](https://github.com/elie222/rakazo/stargazers)
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?labelColor=black&style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/RWwKa2Sn7h)
-[![Download on the App Store](https://img.shields.io/badge/App%20Store-Download%20for%20iPhone-black?labelColor=black&style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/app/rakazo/id6801531099)
-[![Get Android on Google Play](https://img.shields.io/badge/Google%20Play-Get%20the%20app-black?labelColor=black&style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.rakazo.app)
+![Alenwork — AI teammates you actually own](./docs/readme-hero.png)
 
-![Rakazo — AI teammates you actually own](./docs/readme-hero.png)
-
-Rakazo is an open source, self-hosted alternative to Grok Bot.
+Alenwork is an open source, self-hosted alternative to Grok Bot.
 
 Give each AI bot a job. Each one has its own memory, routines, apps, and computer. Run it on your
 own machine, with the model you choose.
@@ -110,7 +105,7 @@ curl -fsSLO https://raw.githubusercontent.com/elie222/rakazo/main/infra/compose/
 bash install-images.sh
 ```
 
-The installer downloads the Compose files, creates `.env` with random secrets, and starts Rakazo.
+The installer downloads the Compose files, creates `.env` with random secrets, and starts Alenwork.
 It preserves an existing `.env` when rerun.
 
 Open [http://127.0.0.1:5173](http://127.0.0.1:5173), create an account, and connect a model.
@@ -132,10 +127,9 @@ For an agent-assisted install, use [SETUP_PROMPT.md](./SETUP_PROMPT.md).
 
 [![Deploy to DigitalOcean](https://www.deploytodo.com/do-btn-blue.svg)](https://marketplace.digitalocean.com/apps/rakazo?refcode=de7fd0239eb7&action=deploy)
 
-A Droplet with Rakazo preinstalled (referral link). Other one-click options:
+A Droplet with Alenwork preinstalled (referral link). Other one-click options:
 
 - [Deploy on Railway](https://railway.com/new/template/rakazo-template) ([setup guide](./infra/railway/README.md))
-- [Deploy on Render](https://render.com/deploy?repo=https://github.com/elie222/rakazo) ([setup guide](./infra/render/README.md))
 
 Bots stay on when the backend runs on a server. Use the same installer on a VPS with 2 vCPUs and
 4 GB of RAM, then connect from the desktop app, the mobile app, or a browser.
@@ -262,9 +256,9 @@ Workspace exports reject files above 64 MiB without truncating them. Set `RAILWA
 
 ## Desktop and mobile
 
-The Electron and Expo apps are clients of the same Rakazo API used by the web app.
+The Electron and Expo apps are clients of the same Alenwork API used by the web app.
 
-Rakazo Exact, a client built with [Exact](https://github.com/expo/exact), is in **alpha** for macOS,
+Alenwork Exact, a client built with [Exact](https://github.com/expo/exact), is in **alpha** for macOS,
 iOS and web.
 See [macOS alpha packaging](./apps/exact/README.md#build-a-macos-alpha-download) or
 [run the Exact client from source](./apps/exact/README.md#run-the-macos-alpha).
@@ -275,7 +269,7 @@ With the development stack running, launch Electron with:
 pnpm --filter @rakazo/desktop dev
 ```
 
-On first run the desktop app asks whether to run Rakazo on this computer or connect to an existing
+On first run the desktop app asks whether to run Alenwork on this computer or connect to an existing
 server. **This computer** can run without Docker on Apple silicon Macs with macOS 26 or later
 when the build includes a server bundle. Fresh setups use this path: the app downloads the server
 and computer runtime as needed. Existing Docker setups are offered a move while Docker is running;
@@ -288,14 +282,14 @@ an installed Docker app that is not running, and continues on its own once Docke
 builds pin the image tag to their own version; unpackaged builds pull `edge`. Developers running
 `pnpm dev` should pick **Existing instance** with `http://127.0.0.1:5173` instead. Public servers
 must use HTTPS; HTTP is accepted only for loopback and private LAN addresses (not link-local). The
-app verifies Rakazo's health endpoint before saving, and later launches go straight to that
+app verifies Alenwork's health endpoint before saving, and later launches go straight to that
 instance. The Docker stack keeps running after the app quits; the Docker-free server stops with the app.
 **Quit and Stop Bots** in the application menu stops the managed stack and quits; switching to
 another server also stops it.
 
-On Linux x64, [download the AppImage](https://rakazo.com/download/). It can connect to Rakazo Cloud,
-connect to an existing Rakazo server, or run a server on this computer. If you already use Snap,
-Rakazo is also available in the [Snap Store](https://snapcraft.io/rakazo) for connecting to Rakazo
+On Linux x64, [download the AppImage](https://rakazo.com/download/). It can connect to Alenwork Cloud,
+connect to an existing Alenwork server, or run a server on this computer. If you already use Snap,
+Alenwork is also available in the [Snap Store](https://snapcraft.io/rakazo) for connecting to Alenwork
 Cloud or an existing server.
 
 The AppImage needs FUSE 2 (`libfuse.so.2`). Distributions
@@ -305,15 +299,15 @@ that only include FUSE 3, such as Fedora Silverblue or Ubuntu 24.04, show
 FUSE:
 
 ```bash
-chmod +x Rakazo-*.AppImage
-./Rakazo-*.AppImage --appimage-extract-and-run
+chmod +x Alenwork-*.AppImage
+./Alenwork-*.AppImage --appimage-extract-and-run
 ```
 
 The Docker path of **This computer** looks for the `docker` CLI and does not detect Podman. To try another
 Docker-compatible CLI that supports the `compose` commands, set `RAKAZO_DOCKER_BINARY` to its path
 before starting the app.
 
-Use **Change Rakazo Server…** in the application menu to reconnect. Closing that window without
+Use **Change Alenwork Server…** in the application menu to reconnect. Closing that window without
 saving returns to the previous instance. For development automation, set `RAKAZO_WEB_URL` to point
 the shell somewhere else without changing the saved instance, or `RAKAZO_FORCE_SETUP=1` to run
 setup again.
@@ -384,7 +378,7 @@ Chinese guides cover [self-hosting](./docs/zh-CN/self-host.md), [models](./docs/
 - [Performance testing](./docs/performance.md)
 - [Bots that manage bots](./docs/fleet-management.md)
 
-## How Rakazo compares
+## How Alenwork compares
 
 - [Grok Bot](https://rakazo.com/grok-bot-alternative/)
 - [Claude Duet](https://rakazo.com/claude-duet-alternative/)
@@ -425,6 +419,4 @@ Contributions are welcome. Please read [CONTRIBUTING.md](./CONTRIBUTING.md) befo
 request. For security vulnerabilities, follow [SECURITY.md](./SECURITY.md) instead of filing a public
 issue.
 
-Rakazo is licensed under the [Apache License 2.0](./LICENSE).
-
-Questions and ideas are welcome in the [Rakazo Discord community](https://discord.gg/RWwKa2Sn7h).
+Alenwork is licensed under the [Apache License 2.0](./LICENSE).

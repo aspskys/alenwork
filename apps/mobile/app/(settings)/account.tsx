@@ -8,15 +8,11 @@ import type {
   WorkspaceAppId,
 } from "@rakazo/contracts";
 import {
-  CHANGELOG_URL,
   enabledWorkspaceApps,
-  FEEDBACK_ISSUE_URL,
   modelCreditsUsd,
   OPENAI_COMPATIBLE_PROVIDER_ID,
   parseLabs,
   planWindowRemainingPercent,
-  SELF_HOST_URL,
-  SUPPORT_EMAIL,
 } from "@rakazo/contracts";
 import { accountDisplay, formatCompactCount } from "@rakazo/core";
 import {
@@ -31,7 +27,7 @@ import type { Href } from "expo-router";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import type { ComponentProps } from "react";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Alert, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { BOT_TEMPLATES_SYMBOL } from "../../components/bots/bot-template-icon";
 import { useAccountSwitching } from "../../components/inbox/account-switching";
@@ -72,7 +68,6 @@ import {
 import { errorText } from "../../lib/api/user-error";
 import { signOut } from "../../lib/auth/api-auth";
 import { replaceWithSignIn } from "../../lib/auth/auth-routing";
-import { selfHosted, showSelfHostedSupport } from "../../lib/billing/self-hosted-support";
 import { endCallBeforeSessionEnd } from "../../lib/calls/call-session";
 import { appUsageSupported } from "../../lib/devices/app-usage";
 import { dateLocaleForUi, useUiLocale } from "../../lib/i18n/i18n";
@@ -80,8 +75,6 @@ import { useSideInsets } from "../../lib/layout/side-insets";
 import { native, useMobileTokens, useThemedStyles } from "../../lib/native/native";
 import { WORKSPACE_APP_META } from "../../lib/navigation/workspace-apps";
 import { formatUpdateLabel, getAppVersionInfo } from "../../lib/platform/app-version";
-import { openExternalUrl, openMailto } from "../../lib/platform/open-url";
-import { openWriteReview, writeReviewUrl } from "../../lib/platform/store-review";
 import { openStoreListing, useStoreUpdateAvailable } from "../../lib/platform/store-update";
 import { allAccounts, useAllAccounts } from "../../lib/preferences/all-accounts";
 import { rpcQuery, useSave } from "../../lib/query/query";
@@ -665,62 +658,13 @@ export default function Account() {
         ) : null}
 
         <SettingsGroup>
-          <SettingsRow
-            accessibilityRole="button"
-            leading={icon({ ios: "clock.arrow.circlepath", android: "time-outline" })}
-            title={t`Changelog`}
-            onPress={() => void openExternalUrl(CHANGELOG_URL)}
-          />
-          {me ? (
+          {me?.billingEnabled ? (
             <SettingsRow
               accessibilityRole="button"
-              chevron={me.billingEnabled ? "right" : undefined}
+              chevron="right"
               leading={icon({ ios: "bubble.left", android: "chatbubble-ellipses-outline" })}
               title={t`Send feedback`}
-              onPress={() => {
-                if (me.billingEnabled) {
-                  router.push("/feedback");
-                  return;
-                }
-                Alert.alert(t`Send feedback`, t`Open a GitHub issue or email ${SUPPORT_EMAIL}.`, [
-                  {
-                    text: t`Open a GitHub issue`,
-                    onPress: () => void openExternalUrl(FEEDBACK_ISSUE_URL),
-                  },
-                  {
-                    text: t`Email us`,
-                    onPress: () => {
-                      void openMailto(SUPPORT_EMAIL).then((opened) => {
-                        if (!opened) Alert.alert(t`Email us`, SUPPORT_EMAIL);
-                      });
-                    },
-                  },
-                  { text: t`Cancel`, style: "cancel" },
-                ]);
-              }}
-            />
-          ) : null}
-          {selfHosted() ? (
-            <>
-              <SettingsRow
-                accessibilityRole="link"
-                title={t`Self-hosting guide`}
-                onPress={() => void openExternalUrl(`${SELF_HOST_URL}/#configure-and-operate`)}
-              />
-              <SettingsRow
-                accessibilityRole="button"
-                leading={icon({ ios: "heart", android: "heart-outline" })}
-                title={t`Support Rakazo`}
-                onPress={showSelfHostedSupport}
-              />
-            </>
-          ) : null}
-          {writeReviewUrl() ? (
-            <SettingsRow
-              accessibilityRole="button"
-              leading={icon({ ios: "star", android: "star-outline" })}
-              title={t`Rate Rakazo`}
-              onPress={openWriteReview}
+              onPress={() => router.push("/feedback")}
             />
           ) : null}
         </SettingsGroup>

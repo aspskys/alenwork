@@ -414,7 +414,7 @@ fetch("http://127.0.0.1:7092/rollback", {
 
 For a manual stable update using the second command, change the path to `/apply` and add
 `"content-type": "application/json"` to its headers and
-`body: JSON.stringify({repoUrl: "https://github.com/elie222/rakazo", branch: "main"})` to its
+`body: JSON.stringify({repoUrl: "https://github.com/you/alenwork", branch: "main"})` to its
 fetch options. This request omits `channel`, so it selects a stable release even with
 `branch: "main"`. Keep the updater profile running with an interval of `0` to use only these
 manual controls. Operator-initiated `/apply` does not use the scheduler's stable-source gate,

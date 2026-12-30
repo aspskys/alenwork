@@ -49,7 +49,7 @@ import {
 type RoleList = Result<"models">["roles"][number];
 type MediaPick = Result<"models">["media"][number];
 
-const CREDITS = "Rakazo credits";
+const CREDITS = "Alenwork credits";
 const DEFAULT_KEY = "default";
 
 const ROLES: { role: ModelRole; title: string }[] = [

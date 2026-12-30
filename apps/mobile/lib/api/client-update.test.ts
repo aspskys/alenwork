@@ -37,6 +37,14 @@ vi.mock("expo-modules-core", () => ({ requireOptionalNativeModule }));
 vi.mock("expo-updates", () => updates);
 vi.mock("react-native", () => rn);
 vi.mock("./api", () => ({ configureClientBuild: vi.fn() }));
+// This build names no store of its own, so the case supplies stand-ins and checks that the
+// update flow reaches wherever they point.
+vi.mock("@rakazo/contracts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@rakazo/contracts")>()),
+  IOS_APP_STORE_URL: "https://apps.example.test/alenwork-ios",
+  ANDROID_APP_STORE_URL: "https://apps.example.test/alenwork-android",
+  ANDROID_APK_URL: "https://download.example.test/alenwork.apk",
+}));
 
 import { ANDROID_APK_URL, ANDROID_APP_STORE_URL, IOS_APP_STORE_URL } from "@rakazo/contracts";
 import {

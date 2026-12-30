@@ -33,7 +33,6 @@ import { useSideInsets } from "../lib/layout/side-insets";
 import { useRecordingAccount } from "../lib/meetings/recording-device";
 import { native, useThemedStyles } from "../lib/native/native";
 import { useScreenHeader } from "../lib/navigation/screen-header";
-import { openExternalUrl } from "../lib/platform/open-url";
 import { queryClient, rpcQuery, useSave } from "../lib/query/query";
 import { useScreenQuery } from "../lib/query/screen-query";
 
@@ -255,16 +254,15 @@ function AccountMeetings() {
 }
 
 function MeetingSetup({ reason }: { reason: Parameters<typeof meetingSetup>[0] }) {
-  const { t } = useLingui();
-  const { title, description, url } = meetingSetup(reason);
+  const styles = useThemedStyles(createStyles);
+  const { title, description } = meetingSetup(reason);
   return (
-    <SettingsGroup label={title} footer={description}>
-      <SettingsRow
-        title={t`Setup guide`}
-        accessibilityRole="link"
-        onPress={() => void openExternalUrl(url)}
-      />
-    </SettingsGroup>
+    <>
+      <Text accessibilityRole="header" style={styles.setupTitle}>
+        {title}
+      </Text>
+      <Text style={styles.note}>{description}</Text>
+    </>
   );
 }
 
@@ -272,6 +270,7 @@ function createStyles() {
   return StyleSheet.create({
     screen: { flex: 1, backgroundColor: native.groupedPage },
     content: { padding: 16, gap: 16 },
+    setupTitle: { color: native.label, fontWeight: "600" },
     note: { color: native.secondaryLabel },
     error: { color: mobileTokens().destructive },
   });

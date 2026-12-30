@@ -46,11 +46,7 @@ vi.mock("@rakazo/core", async (original) => ({
 }));
 vi.mock("../platform/open-url", () => ({ openExternalUrl: vi.fn() }));
 vi.mock("@rakazo/i18n/meeting", () => ({
-  meetingSetup: () => ({
-    title: "Join by link",
-    description: "Setup needed",
-    url: "https://example.com/setup",
-  }),
+  meetingSetup: () => ({ title: "Join by link", description: "Setup needed" }),
   meetingPlatformLabel: () => "Example meeting",
   meetingStatusLabel: () => "Finished",
   meetingTime: () => "10:00",
@@ -92,10 +88,20 @@ vi.mock("../../components/settings/settings-group", () => ({
   SettingsGroup: ({
     children,
     accessibilityLabel,
+    label,
+    footer,
   }: {
     children?: ReactNode;
     accessibilityLabel?: string;
-  }) => <section aria-label={accessibilityLabel}>{children}</section>,
+    label?: string;
+    footer?: string;
+  }) => (
+    <section aria-label={accessibilityLabel ?? label}>
+      {label && accessibilityLabel ? <h2>{label}</h2> : null}
+      {footer ? <p>{footer}</p> : null}
+      {children}
+    </section>
+  ),
   SettingsInputRow: () => null,
   SettingsRow: ({
     title,
@@ -213,11 +219,10 @@ it("does not offer first-read retry for cached data or a join failure", () => {
 
 it("offers setup instead of accepting links until joins are enabled", () => {
   mocks.list.data = { enabled: false, setupRequired: "provider", meetings: [] };
-  expect(render()).toContain("Setup guide");
+  expect(render()).toContain("Setup needed");
   expect(mocks.actions.has("Join meeting")).toBe(false);
   mocks.list.data.enabled = true;
   expect(render()).toContain("Join meeting");
-  expect(mocks.actions.has("Setup guide")).toBe(false);
 });
 
 it("keeps unavailable state and calendar retry separate from the meetings retry", () => {

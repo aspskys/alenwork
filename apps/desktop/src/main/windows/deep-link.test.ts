@@ -287,7 +287,7 @@ describe("parseMcpOAuthLink", () => {
       code: null,
     });
     expect(
-      extractMcpOAuthLinkFromArgv(["Rakazo", "rakazo://mcp-oauth?state=desktop-2&code=xyz"]),
+      extractMcpOAuthLinkFromArgv(["Alenwork", "rakazo://mcp-oauth?state=desktop-2&code=xyz"]),
     ).toEqual({
       state: "desktop-2",
       code: "xyz",

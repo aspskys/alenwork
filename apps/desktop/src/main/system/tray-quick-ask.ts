@@ -186,7 +186,7 @@ export function registerDesktopTrayQuickAsk(
               : []),
           ]
         : []),
-      { label: t("Open Rakazo"), click: () => reveal(false) },
+      { label: t("Open Alenwork"), click: () => reveal(false) },
       ...(isMac
         ? [
             {
@@ -304,7 +304,7 @@ export function registerDesktopTrayQuickAsk(
           tray?.destroy();
           tray = undefined;
         });
-        tray.setToolTip("Rakazo");
+        tray.setToolTip("Alenwork");
         if (isMac) updateUnreadTitle();
         refreshMenu();
       })(),

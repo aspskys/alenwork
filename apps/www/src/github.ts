@@ -2,33 +2,14 @@
 import { readBoundedJsonResponse } from "../../../packages/core/src/primitives/http-response.js";
 import { GITHUB_API_REPO } from "./site";
 
-export const GITHUB_STARS_TIMEOUT_MS = 5_000;
-export const MAX_GITHUB_STARS_RESPONSE_BYTES = 64 * 1024;
+export const GITHUB_API_TIMEOUT_MS = 5_000;
 
 export type DesktopDownloads = Partial<Record<"mac" | "windows" | "linux", string>>;
 
 const DESKTOP_ASSET_SUFFIXES = { mac: ".dmg", windows: ".exe", linux: ".AppImage" } as const;
 export const MAX_GITHUB_RELEASE_RESPONSE_BYTES = 256 * 1024;
 
-async function fetchGithubStars(fetchImpl: typeof fetch = fetch): Promise<number | null> {
-  const payload = await fetchGithubJson<{ stargazers_count?: unknown }>(
-    GITHUB_API_REPO,
-    MAX_GITHUB_STARS_RESPONSE_BYTES,
-    fetchImpl,
-  );
-  return typeof payload?.stargazers_count === "number" ? payload.stargazers_count : null;
-}
-
-// Last known count, shown when the build cannot reach GitHub.
-const GITHUB_STARS_FALLBACK = 8_000;
-let githubStars: Promise<number> | undefined;
 let latestReleaseVersion: Promise<string | null> | undefined;
-
-/** One lookup per build: anonymous requests share a 60/hour limit, and every page shows the count. */
-export async function githubStarsLabel(): Promise<string> {
-  githubStars ??= fetchGithubStars().then((count) => count ?? GITHUB_STARS_FALLBACK);
-  return formatStarCount(await githubStars);
-}
 
 /** Latest published GitHub Release tag (without a leading `v`), or null when GitHub is unreachable. */
 export async function fetchLatestReleaseVersion(
@@ -85,7 +66,7 @@ async function fetchGithubJson<T>(
 ): Promise<T | null> {
   if (process.env.RAKAZO_GITHUB_API === "offline") return null;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), GITHUB_STARS_TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), GITHUB_API_TIMEOUT_MS);
   try {
     const response = await withAbort(
       fetchImpl(url, {
@@ -137,13 +118,4 @@ function withAbort<T>(promise: Promise<T>, signal: AbortSignal): Promise<T> {
       },
     );
   });
-}
-
-export function formatStarCount(count: number): string {
-  if (count < 1000) {
-    return String(count);
-  }
-  const thousands = count / 1000;
-  const rounded = thousands >= 10 ? Math.round(thousands) : Math.round(thousands * 10) / 10;
-  return `${rounded}k`.replace(/\.0k$/, "k");
 }

@@ -1,4 +1,3 @@
-import { Trans } from "@lingui/react/macro";
 import type { ReactNode } from "react";
 import type { ErrorDetails } from "../lib/query/user-error";
 import { Notice } from "./Notice";
@@ -17,11 +16,6 @@ export function ErrorNotice({
     <Notice tone="error" className={className}>
       <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <span>{error.message}</span>
-        {error.helpUrl ? (
-          <a href={error.helpUrl} target="_blank" rel="noopener noreferrer" className="underline">
-            <Trans>Troubleshoot</Trans>
-          </a>
-        ) : null}
         {children}
       </span>
     </Notice>

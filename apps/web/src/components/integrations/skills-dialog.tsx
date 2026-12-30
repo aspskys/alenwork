@@ -2,7 +2,6 @@ import { Plural, Trans, useLingui } from "@lingui/react/macro";
 import { useTimeout } from "@rakazo/chat-ui/hooks";
 import type { CapabilityInstall, PluginMarketplaceEntry } from "@rakazo/contracts";
 import {
-  BUILD_A_PLUGIN_DOCS_URL,
   browseSkillPacks,
   filterSkillDirectoryResults,
   installedPluginSelection,
@@ -169,15 +168,7 @@ export function SkillsDialog({
               <FieldDescription id="skills-git-url-description">
                 <Trans>
                   Public GitHub repository or subfolder with a plugin.json (Agent Plugins, Claude,
-                  or Cursor) or SKILL.md files.{" "}
-                  <a
-                    href={BUILD_A_PLUGIN_DOCS_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="underline"
-                  >
-                    Plugin format
-                  </a>
+                  or Cursor) or SKILL.md files.
                 </Trans>
               </FieldDescription>
             </Field>
@@ -352,7 +343,7 @@ export function SkillsDialog({
                 skills.sh
               </SectionHeading>
               <p className="mb-2 text-body-sm text-muted-foreground">
-                <Trans>Not reviewed by Rakazo. Review the source before adding.</Trans>
+                <Trans>Not reviewed by Alenwork. Review the source before adding.</Trans>
               </p>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {directoryResults.map((entry) => {

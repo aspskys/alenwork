@@ -16,7 +16,6 @@ import {
   readSavedSetup,
   readSetup,
   readUiAppearances,
-  savedStartupTarget,
   setupFilePath,
   writeSetup,
   writeUiAppearances,
@@ -121,16 +120,6 @@ describe("setup store", () => {
   it("falls back to setup when the saved file is corrupt", async () => {
     await writeFile(setupFilePath(userData), "{ not json", "utf8");
     await expect(readSetup(userData)).resolves.toBeNull();
-  });
-
-  it("opens setup for a saved file it cannot read, and Cloud only on a first launch", async () => {
-    await expect(savedStartupTarget(userData, { saved: null })).resolves.toMatchObject({
-      source: "cloud",
-    });
-    await writeFile(setupFilePath(userData), "{ not json", "utf8");
-    await expect(
-      savedStartupTarget(userData, { saved: await readSetup(userData) }),
-    ).resolves.toEqual({ kind: "setup" });
   });
 
   it("does not buffer an oversized saved setup", async () => {

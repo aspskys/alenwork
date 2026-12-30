@@ -1,5 +1,4 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { AI_PRIVACY_URL } from "@rakazo/contracts";
 import { pageRevisionDataDisclosure } from "@rakazo/i18n/page-review";
 import { liveBackupDisclosure } from "@rakazo/i18n/voice";
 import type { VoiceConsentRequest } from "../../lib/calls/voice-consent";
@@ -14,6 +13,8 @@ export function AiDataConsentDialog({
 }) {
   const { t } = useLingui();
   const name = request.recipient.name;
+  // Only a URL this deployment serves; the app ships no privacy page of its own.
+  const privacy = request.recipient.privacyUrl ?? request.privacyUrl ?? null;
   return (
     <ConfirmDialog
       title={
@@ -43,14 +44,16 @@ export function AiDataConsentDialog({
       onConfirm={() => request.finish(true)}
       onCancel={onClose}
     >
-      <a
-        className="text-body text-muted-foreground underline underline-offset-4"
-        href={request.recipient.privacyUrl ?? request.privacyUrl ?? AI_PRIVACY_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <Trans>Privacy policy</Trans>
-      </a>
+      {privacy ? (
+        <a
+          className="text-body text-muted-foreground underline underline-offset-4"
+          href={privacy}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Trans>Privacy policy</Trans>
+        </a>
+      ) : null}
     </ConfirmDialog>
   );
 }

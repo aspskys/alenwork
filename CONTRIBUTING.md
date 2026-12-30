@@ -1,6 +1,6 @@
-# Contributing to Rakazo
+# Contributing to Alenwork
 
-Thanks for helping improve Rakazo. Keep changes focused and testable.
+Thanks for helping improve Alenwork. Keep changes focused and testable.
 
 ## Run locally
 

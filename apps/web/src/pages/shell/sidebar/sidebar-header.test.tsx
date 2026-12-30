@@ -91,3 +91,13 @@ it("shows frameless Linux controls with the rail disabled", () => {
 
   expect(renderHeader(true).classList).toContain("pt-5");
 });
+
+it("switches from the themed wordmark to a square icon in the mini rail", () => {
+  const header = renderHeader();
+  expect(header.querySelector('img[src="/alenwork-logo-light.svg"]')).not.toBeNull();
+  expect(header.querySelector('img[src="/alenwork-logo-dark.svg"]')).not.toBeNull();
+
+  const mini = renderHeader(true);
+  expect(mini.querySelector('img[alt="AlenWork"]')?.getAttribute("src")).toBe("/alenwork-icon.svg");
+  expect(mini.querySelectorAll('img[alt="AlenWork"]')).toHaveLength(1);
+});

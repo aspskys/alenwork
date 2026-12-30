@@ -3,16 +3,16 @@
 Send messages and start tasks from your code. To connect another agent, use the
 [MCP server](./mcp-server.md). To work from a terminal, use the [CLI](./cli.md).
 
-The examples use Rakazo Cloud. If you self-host, replace `https://app.rakazo.com` with
-your Rakazo base URL and keep the path.
+The examples use Alenwork Cloud. If you self-host, replace `https://app.rakazo.com` with
+your Alenwork base URL and keep the path.
 
 ## API keys
 
 An API key acts as you. It can use the bots you can use in every Space you belong to,
 and nothing else in your account.
 
-In **Settings**, under **API keys**, choose **Create key** and give it a name. Rakazo asks you to
-confirm it's you, then shows the key once. Copy it then: Rakazo keeps only a hash.
+In **Settings**, under **API keys**, choose **Create key** and give it a name. Alenwork asks you to
+confirm it's you, then shows the key once. Copy it then: Alenwork keeps only a hash.
 
 Send the key as `Authorization: Bearer <key>`. Delete a key in the same place to stop everything
 using it at once. By default each key may make 60 requests a minute (self-host operators can tune
@@ -38,7 +38,7 @@ Point any OpenAI SDK at `https://app.rakazo.com/api/v1` with your key. Models ar
 `GET /models` lists them, and `model` takes a bot's id or its exact name.
 
 `GET /models` can include an `avatar` path alongside each bot's name.
-Fetch it from the same Rakazo origin with the same API key in the request header.
+Fetch it from the same Alenwork origin with the same API key in the request header.
 The path is not a public link. Each request checks access and returns the current PNG or JPEG
 thumbnail. Fall back to initials if the field is absent or the image is unavailable.
 
@@ -102,7 +102,7 @@ bot asked while it needs input.
 
 ### Callbacks
 
-With an HTTPS `callback_url`, Rakazo posts `{ "type": "task.settled", "id": "…", "task": { … } }`
+With an HTTPS `callback_url`, Alenwork posts `{ "type": "task.settled", "id": "…", "task": { … } }`
 there each time the task completes, fails, is cancelled or needs input. `id`, also sent as the
 `x-rakazo-delivery` header, names that state and stays the same if a delivery is retried, so drop
 one you have already handled. A callback carries at most the newest 65,536 characters of output, with

@@ -3,6 +3,7 @@ import type { Bot } from "@rakazo/contracts";
 import { Button, Popover, PopoverContent, PopoverTrigger } from "@rakazo/ui-web";
 import { Bell, PanelLeft, PanelLeftClose, Plus, Search } from "lucide-react";
 import type { ComponentProps } from "react";
+import { AlenWorkLogo } from "../../../components/AlenWorkLogo";
 import { IconTooltip } from "../../../components/IconTooltip";
 import { WindowChrome } from "../../../components/WindowChrome";
 import { desktopBridge, windowChromeKind } from "../../../lib/platform/desktop";
@@ -98,6 +99,11 @@ export function SidebarHeader({
         ) : null}
         {toggle}
       </div>
+      {mini ? (
+        <img src="/alenwork-icon.svg" alt="AlenWork" width={28} height={28} className="my-1" />
+      ) : (
+        <AlenWorkLogo className="mx-2 min-w-0 w-32" />
+      )}
       {/* Fits beside the macOS window controls at the narrowest sidebar width. */}
       <div className={`relative flex items-center gap-1 ${mini ? "flex-col" : ""}`}>
         {onSearch && !mini ? (

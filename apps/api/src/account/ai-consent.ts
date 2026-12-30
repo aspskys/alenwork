@@ -17,7 +17,7 @@ import type {
   AiRecipient,
   SettingsScope,
 } from "@rakazo/contracts";
-import { AI_DISCLOSURE_VERSION, AI_PRIVACY_URL } from "@rakazo/contracts";
+import { AI_DISCLOSURE_VERSION } from "@rakazo/contracts";
 import { ClientError } from "@rakazo/core";
 import {
   findDefaultVoiceCredential,
@@ -58,7 +58,7 @@ export async function aiConsentStatus(
     return {
       scope: consentScope(actor, query.pageId),
       version: AI_DISCLOSURE_VERSION,
-      privacyUrl: deps.env.privacyPolicyUrl ?? AI_PRIVACY_URL,
+      privacyUrl: deps.env.privacyPolicyUrl || undefined,
       recipients: recipient ? [{ ...recipient, allowed: Boolean(allowed) }] : [],
     };
   }
@@ -350,7 +350,7 @@ export async function aiConsentStatus(
   return {
     scope: consentScope(actor),
     version: AI_DISCLOSURE_VERSION,
-    privacyUrl: deps.env.privacyPolicyUrl ?? AI_PRIVACY_URL,
+    privacyUrl: deps.env.privacyPolicyUrl || undefined,
     recipients: [...recipients.values()],
   };
 }

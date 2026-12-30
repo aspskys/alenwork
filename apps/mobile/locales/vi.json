@@ -1,11 +1,11 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Rakazo dùng camera để bạn đính kèm ảnh vào tin nhắn gửi trợ lý.",
-    "NSPhotoLibraryUsageDescription": "Rakazo dùng thư viện ảnh để bạn đính kèm ảnh vào tin nhắn gửi trợ lý.",
-    "NSPhotoLibraryAddUsageDescription": "Rakazo lưu ảnh và video bạn tải từ tác phẩm vào thư viện ảnh của bạn.",
-    "NSLocalNetworkUsageDescription": "Rakazo kết nối tới máy chủ Rakazo tự lưu trữ trong mạng nội bộ của bạn.",
-    "NSMicrophoneUsageDescription": "Rakazo dùng micro khi bạn trò chuyện bằng giọng nói với trợ lý.",
-    "NSSpeechRecognitionUsageDescription": "Rakazo chuyển lời nói của bạn thành chữ khi trò chuyện bằng giọng nói.",
-    "NSFaceIDUsageDescription": "Cho phép Rakazo dùng Face ID"
+    "NSCameraUsageDescription": "Alenwork dùng camera để bạn đính kèm ảnh vào tin nhắn gửi trợ lý.",
+    "NSPhotoLibraryUsageDescription": "Alenwork dùng thư viện ảnh để bạn đính kèm ảnh vào tin nhắn gửi trợ lý.",
+    "NSPhotoLibraryAddUsageDescription": "Alenwork lưu ảnh và video bạn tải từ tác phẩm vào thư viện ảnh của bạn.",
+    "NSLocalNetworkUsageDescription": "Alenwork kết nối tới máy chủ Alenwork tự lưu trữ trong mạng nội bộ của bạn.",
+    "NSMicrophoneUsageDescription": "Alenwork dùng micro khi bạn trò chuyện bằng giọng nói với trợ lý.",
+    "NSSpeechRecognitionUsageDescription": "Alenwork chuyển lời nói của bạn thành chữ khi trò chuyện bằng giọng nói.",
+    "NSFaceIDUsageDescription": "Cho phép Alenwork dùng Face ID"
   }
 }

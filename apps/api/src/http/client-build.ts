@@ -76,8 +76,10 @@ export function clientSurfaceLogging(): MiddlewareHandler {
   return async (c, next) => {
     const ua = c.req.header("user-agent") ?? "";
     const mobile = /^(ios|android)(?:\/(.{1,40}))?$/.exec(c.req.header(MOBILE_APP_HEADER) ?? "");
+    // A packaged Electron build names itself in its user agent; installs from before the
+    // rename still report the old one, so both are read.
     const desktop = ua.includes("Electron/")
-      ? /\bRakazo\/(\S{1,40})(?:\s|$)/i.exec(ua)?.[1]
+      ? /\b(?:Alenwork|Rakazo)\/(\S{1,40})(?:\s|$)/i.exec(ua)?.[1]
       : undefined;
     const build = parseClientBuild(c.req.header(CLIENT_BUILD_HEADER));
     const os = mobile?.[1] ?? (c.req.header(IPAD_HEADER) === "1" ? "ios" : browserOS(ua));

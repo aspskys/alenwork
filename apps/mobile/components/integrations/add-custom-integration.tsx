@@ -3,7 +3,6 @@ import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import type { McpSourcePreset } from "@rakazo/contracts";
 import type { ConnectionOwnerChoice } from "@rakazo/core";
-import { BUILD_A_PLUGIN_DOCS_URL } from "@rakazo/core";
 import { Text, TextInput, View } from "react-native";
 import { selectedSpaceId } from "../../lib/api/api";
 import { native, useResolvedAppearance, useThemedStyles } from "../../lib/native/native";
@@ -134,12 +133,6 @@ export function AddCustomForm({
           <Text style={styles.explanation}>
             {t`Public GitHub repository or subfolder with a plugin.json (Agent Plugins, Claude, or Cursor) or SKILL.md files.`}
           </Text>
-          <NativeActionButton
-            fill={false}
-            label={t`Plugin format`}
-            prominence="secondary"
-            onPress={() => void openExternalUrl(BUILD_A_PLUGIN_DOCS_URL)}
-          />
           <NativeActionButton
             disabled={!gitUrl.trim()}
             label={t`Preview`}

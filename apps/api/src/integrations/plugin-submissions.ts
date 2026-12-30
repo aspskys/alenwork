@@ -596,14 +596,14 @@ export function pluginSubmissionRoutes(
     });
   });
 
-  // Social sites read the card from this page; a person who opens it goes on to the directory.
+  // Social sites read the card from this page; a person who opens it goes on to this deployment.
   app.get(pluginSharePath(":id"), async (c) => {
     const plugin = await sharedPlugin(c.req.param("id"));
     if (!plugin) return c.notFound();
-    const title = escapeHtml(`${plugin.name} is now on Rakazo`);
+    const title = escapeHtml(`${plugin.name} is now on Alenwork`);
     const url = escapeHtml(new URL(pluginSharePath(plugin.id), deps.env.webOrigin).href);
     const image = escapeHtml(new URL(pluginShareImagePath(plugin.id), deps.env.webOrigin).href);
-    const directory = escapeHtml(INTEGRATIONS_DIRECTORY_URL);
+    const directory = escapeHtml(new URL("/", deps.env.webOrigin).href);
     return c.html(
       `<!doctype html><html><head><meta charset="utf-8"><title>${title}</title>` +
         `<meta property="og:type" content="website"><meta property="og:url" content="${url}">` +

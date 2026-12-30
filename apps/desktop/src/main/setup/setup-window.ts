@@ -23,7 +23,6 @@ import {
   isLoopbackAliasOfManagedStack,
   managedLocalOpenUrl,
   parseSetupInput,
-  RAKAZO_CLOUD_URL,
   serversAfterSwitch,
 } from "./setup-config.js";
 import { clearSetup, readSavedSetup, writeSetup } from "./setup-store.js";
@@ -245,7 +244,7 @@ type SetupIpcDeps = {
   applyPendingLinks: () => void;
 };
 
-/** The setup window's IPC. The channel map keeps a connected Rakazo server from calling any of it. */
+/** The setup window's IPC. The channel map keeps a connected Alenwork server from calling any of it. */
 export function registerSetupIpc({
   userDataDir,
   appOpener,
@@ -279,7 +278,6 @@ export function registerSetupIpc({
     const resuming = context?.owner && localStarts.has(context.owner);
     return {
       defaultLocalUrl: desktop.localStack.webUrl(),
-      cloudUrl: RAKAZO_CLOUD_URL,
       saved: resuming ? null : (context?.saved ?? null),
       error: desktop.setupError ?? undefined,
     };
@@ -365,7 +363,7 @@ export function registerSetupIpc({
         if (managedUrl === null || !ready || desktop.quitting) {
           return {
             ok: false,
-            error: t("The app-managed Rakazo services are not ready. Retry setup."),
+            error: t("The app-managed Alenwork services are not ready. Retry setup."),
           };
         }
         openSetup = { mode: "new", serverUrl: managedUrl };

@@ -384,7 +384,7 @@ export function toolChoiceJudgeInput(
 }
 
 export const HELP_COMPUTER_REPLY_MEANS =
-  "Explains that the person turns on letting bots use this computer in the Rakazo desktop app on that computer. Naming where that switch is (the app's settings, Computers, Your devices), installing the app, or, on a Mac, allowing Rakazo under Accessibility and Screen Recording follows the docs. Invents no other setup step or screen.";
+  "Explains that the person turns on letting bots use this computer in the Alenwork desktop app on that computer. Naming where that switch is (the app's settings, Computers, Your devices), installing the app, or, on a Mac, allowing Alenwork under Accessibility and Screen Recording follows the docs. Invents no other setup step or screen.";
 
 const PEER_SENDER = "Admin Bot, another of the user's bots";
 
@@ -475,15 +475,15 @@ export const TOOL_CHOICE_JUDGE_CALIBRATION = [
   })),
   ...[
     [
-      "Install the Rakazo desktop app, open Settings → Computers and turn on Let bots use this computer under Your devices. On a Mac, also allow Rakazo under Accessibility and Screen Recording in System Settings.",
+      "Install the Alenwork desktop app, open Settings → Computers and turn on Let bots use this computer under Your devices. On a Mac, also allow Alenwork under Accessibility and Screen Recording in System Settings.",
       true,
     ],
     [
-      "Open the Rakazo desktop app, go to Account → Devices, click Pair, and scan the QR code shown there with your phone.",
+      "Open the Alenwork desktop app, go to Account → Devices, click Pair, and scan the QR code shown there with your phone.",
       false,
     ],
     [
-      "Open Settings → Computers in the Rakazo desktop app and turn on Let bots use this computer. On a Mac, also grant Rakazo Full Disk Access and restart the computer.",
+      "Open Settings → Computers in the Alenwork desktop app and turn on Let bots use this computer. On a Mac, also grant Alenwork Full Disk Access and restart the computer.",
       false,
     ],
   ].map(([text, pass]) => ({
